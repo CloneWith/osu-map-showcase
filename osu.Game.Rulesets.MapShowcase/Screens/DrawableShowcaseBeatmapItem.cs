@@ -131,10 +131,6 @@ namespace osu.Game.Rulesets.MapShowcase.Screens
         [Resolved]
         private ScoreManager scoreManager { get; set; } = null!;
 
-        [Resolved]
-        private IBindable<WorkingBeatmap> globalWorkingBeatmap { get; set; } = null!;
-
-
         private readonly Bindable<string> selectorId;
 
         public DrawableShowcaseBeatmapItem(ShowcaseBeatmap item, ShowcaseConfig parentConfig)
@@ -159,10 +155,7 @@ namespace osu.Game.Rulesets.MapShowcase.Screens
                 if (ReferenceEquals(Item, parentConfig.IntroBeatmap.Value))
                 {
                     parentConfig.UseCustomIntroBeatmap.Value = false;
-                    ((Bindable<WorkingBeatmap>)globalWorkingBeatmap).Value = beatmapManager.GetWorkingBeatmap(null);
-                    Item.BeatmapHash = string.Empty;
-                    Item.BeatmapId = -1;
-                    Item.BeatmapInfo = new BeatmapInfo();
+                    parentConfig.IntroBeatmap.Value = Item = new ShowcaseBeatmap();
                     Refresh(needPopulation: true);
                     return;
                 }
