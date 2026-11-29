@@ -144,7 +144,7 @@ namespace osu.Game.Rulesets.MapShowcase.Screens
             // TODO: Allocation of actions inside ctor seems strange. Is it helpful to change this?
             RequestEdit = _ =>
             {
-                var select = new ShowcaseSongSelect(Item);
+                var select = new ShowcaseSongSelect(Item, beatmapInfo as BeatmapInfo);
                 select.OnSelect += updateAsNeeded;
                 Schedule(() => performer?.PerformFromScreen(s => s.Push(select), [
                     typeof(ShowcaseConfigScreen),
@@ -152,6 +152,14 @@ namespace osu.Game.Rulesets.MapShowcase.Screens
             };
             RequestDeletion = _ =>
             {
+                if (ReferenceEquals(Item, parentConfig.IntroBeatmap.Value))
+                {
+                    parentConfig.UseCustomIntroBeatmap.Value = false;
+                    parentConfig.IntroBeatmap.Value = Item = new ShowcaseBeatmap();
+                    Refresh(needPopulation: true);
+                    return;
+                }
+
                 parentConfig.Beatmaps.Remove(Item);
                 Expire();
             };
@@ -669,6 +677,7 @@ namespace osu.Game.Rulesets.MapShowcase.Screens
                 Item.ShowcaseScore = score;
                 Item.ScoreHash = Item.ShowcaseScore?.Hash ?? string.Empty;
                 Item.ScoreOnlineId = Item.ShowcaseScore?.OnlineID ?? -1;
+
             }
 
             if (result.HasFlag(SelectResult.BeatmapUpdated))
