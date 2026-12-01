@@ -10,8 +10,6 @@ namespace osu.Game.Rulesets.MapShowcase.Screens
     /// </summary>
     public interface ISubScreenWithTitle : IOsuScreen
     {
-        string Title { get; }
-
         string ShortTitle { get; }
 
         LocalisableString LocalisableTitle => default;

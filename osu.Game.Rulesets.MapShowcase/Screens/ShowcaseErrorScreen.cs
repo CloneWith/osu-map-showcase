@@ -9,6 +9,7 @@ using osu.Framework.Graphics.Containers;
 using osu.Framework.Graphics.Effects;
 using osu.Framework.Graphics.Shapes;
 using osu.Framework.Graphics.Sprites;
+using osu.Framework.Localisation;
 using osu.Game.Graphics;
 using osu.Game.Graphics.Containers;
 using osu.Game.Graphics.Sprites;
@@ -21,7 +22,7 @@ namespace osu.Game.Rulesets.MapShowcase.Screens
 {
     public partial class ShowcaseErrorScreen(Exception? exception = null, Action? backAction = null) : OsuScreen
     {
-        public override string Title => @"Error!";
+        public override LocalisableString Title => @"Error!";
 
         private OsuTextFlowContainer textFlow = null!;
 

@@ -8,6 +8,7 @@ using osu.Framework.Graphics.Containers;
 using osu.Framework.Graphics.Effects;
 using osu.Framework.Graphics.Shapes;
 using osu.Framework.Graphics.Sprites;
+using osu.Framework.Localisation;
 using osu.Game.Graphics;
 using osu.Game.Graphics.Containers;
 using osu.Game.Graphics.Sprites;
@@ -18,7 +19,7 @@ namespace osu.Game.Rulesets.MapShowcase.Screens
 {
     public partial class ShowcaseBeatmapMissingScreen(ShowcaseBeatmap beatmap) : OsuScreen
     {
-        public override string Title => @"Beatmap missing!";
+        public override LocalisableString Title => @"Beatmap missing!";
 
         private OsuTextFlowContainer textFlow = null!;
 
