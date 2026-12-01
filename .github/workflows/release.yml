@@ -13,7 +13,7 @@ on:
       publish:
         type: boolean
         description: "Whether to generate a release on complete"
-        default: false
+        default: true
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
